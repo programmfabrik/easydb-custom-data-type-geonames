@@ -78,8 +78,7 @@ class geonamesUpdate
         geonamesID = geonamesID.replace('http://geonames.org/', '')
         geonamesID = geonamesID.replace('https://geonames.org/', '')
         # build url for geonames-api
-        encodedURL = encodeURIComponent('http://api.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonames_username + '&style=full')
-        callUrl = 'https://jsontojsonp.gbv.de/?url=' + encodedURL
+        callUrl = 'https://secure.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonames_username + '&style=full'
         deferred = new CUI.Deferred()
         extendedInfo_xhr = new (CUI.XHR)(url: callUrl)
         extendedInfo_xhr.start().done((data, status, statusText) ->
